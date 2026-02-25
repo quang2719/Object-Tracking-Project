@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.pth.tar
+*.pth.tar*
+*.part
+ROMTrack_models/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
