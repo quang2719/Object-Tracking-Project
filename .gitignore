@@ -9,3 +9,9 @@ ROMTrack_models/
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated
+*.log
+*.tmp
+*.onnx
+*.weights
