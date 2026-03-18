@@ -53,3 +53,7 @@ pip install opencv-contrib-python-headless numpy matplotlib
 ```
 
 Open Jupyter notebooks in each phase directory.
+
+## 📄 License
+
+This project is for educational and research purposes.
