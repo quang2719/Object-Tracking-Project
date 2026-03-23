@@ -2,3 +2,7 @@ opencv-contrib-python-headless>=4.8.0
 numpy>=1.24.0
 matplotlib>=3.7.0
 ultralytics>=8.0.0
+
+# Optional: for ROMTrack inference
+# torch>=2.0.0
+# timm
