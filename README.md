@@ -1,59 +1,72 @@
-# 🎯 Object Tracking Project
+# Object Detection & Tracking Playground
 
-A comprehensive computer vision project progressively exploring object tracking — from image gradient fundamentals to advanced single and multiple object tracking.
+Repo này tổng hợp các bài thực nghiệm theo lộ trình từ cơ bản đến ứng dụng:
+- Tính gradient ảnh và HOG.
+- Single Object Tracking (SOT).
+- Multiple Object Tracking (MOT) và Vehicle Counting.
 
-## 📁 Project Structure
+Mục tiêu là ưu tiên tính thực nghiệm: dễ chạy, dễ so sánh, có video output và preview trực quan.
 
-```
-Object-Tracking-Project/
-├── histogram_oriented_gradient/    # Phase 1: HOG gradient fundamentals
-├── single_object_tracking/         # Phase 2: Single object tracking (5 methods)
-├── multiple_object_tracking/       # Phase 3: Multi-object tracking & counting
+## Cấu Trúc Repo
+
+```text
+object_detection/
+├── histogram_oriented_gradient/   # Demo gradient, magnitude, HOG trực quan
+├── single_object_tracking/        # Theo dõi 1 đối tượng (classical + modern tracker)
+├── multiple_object_tracking/      # MOT + đếm phương tiện qua line
+├── requirements.txt
 └── README.md
 ```
 
-## 🔬 Phase 1: Histogram of Oriented Gradients
+## Điểm Nhấn: Multiple Object Tracking & Counting
 
-Image gradient computation using central difference — the building block for HOG feature descriptors.
+Thư mục [`multiple_object_tracking/`](multiple_object_tracking/) hiện là trọng tâm chính với 2 bài toán tách bạch:
 
-- Gradient computation (Gx, Gy, Magnitude)
-- Grayscale vs. color gradient analysis
+1. `people_tracking.mp4` cho Multi-Object Tracking  
+Phương pháp:
+- YOLO + ByteTrack
+- YOLO + BoT-SORT
 
-📂 [View HOG Experiments →](histogram_oriented_gradient/)
+Output:
+- `multiple_object_tracking/output/people_tracking_bytetrack.mp4`
+- `multiple_object_tracking/output/people_tracking_botsort.mp4`
 
-## 🎯 Phase 2: Single Object Tracking
+2. `traffic.mp4` cho Vehicle Counting  
+Pipeline:
+- YOLO detection + tracking ID (ByteTrack)
+- 1 đường ngang (line crossing)
+- Đếm `in/out` theo hướng cắt line
 
-5 tracking methods compared on a Falcon Heavy rocket video:
+Output:
+- `multiple_object_tracking/output/traffic_counting.mp4`
 
-| Method | Category |
-|---|---|
-| Template Matching | Classical |
-| Histogram Matching | Classical |
-| Mean Shift | Classical |
-| CSRT | Classical (OpenCV) |
-| ROMTrack | Deep Learning (ICCV 2023) |
+Notebook chính:
+- [`multiple_object_tracking/notebook/multiple_object_tracking_methods.ipynb`](multiple_object_tracking/notebook/multiple_object_tracking_methods.ipynb)
 
-📂 [View SOT Experiments →](single_object_tracking/)
+## Preview Kết Quả MOT/Counting
 
-## 🚗 Phase 3: Multiple Object Tracking
+People Tracking (ByteTrack):
 
-Multi-object tracking and YOLO-based vehicle counting for traffic analysis.
+![people_tracking_bytetrack_preview](multiple_object_tracking/results/people_tracking_bytetrack_preview.png)
 
-📂 [View MOT Experiments →](multiple_object_tracking/)
+People Tracking (BoT-SORT):
 
-## 🛠️ Technologies
+![people_tracking_botsort_preview](multiple_object_tracking/results/people_tracking_botsort_preview.png)
 
-Python, OpenCV, NumPy, Matplotlib, PyTorch, Ultralytics (YOLO), ROMTrack
+Traffic Counting:
 
-## 🚀 Getting Started
+![traffic_counting_preview](multiple_object_tracking/results/traffic_counting_preview.png)
+
+## Các Phần Còn Lại
+
+- [`histogram_oriented_gradient/`](histogram_oriented_gradient/): nền tảng gradient/HOG.
+- [`single_object_tracking/`](single_object_tracking/): các phương pháp SOT cổ điển + nâng cao.
+
+## Chạy Nhanh
 
 ```bash
-git clone https://github.com/quang2719/Object-Tracking-Project.git
-pip install opencv-contrib-python-headless numpy matplotlib
+pip install -r requirements.txt
 ```
 
-Open Jupyter notebooks in each phase directory.
+Sau đó mở notebook theo từng thư mục để chạy thực nghiệm.
 
-## 📄 License
-
-This project is for educational and research purposes.
