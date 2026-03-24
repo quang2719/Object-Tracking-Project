@@ -15,3 +15,8 @@ Thumbs.db
 *.tmp
 *.onnx
 *.weights
+
+# Generated outputs
+multiple_object_tracking/output/_ultra_runs/
+multiple_object_tracking/output/*.avi
+multiple_object_tracking/output/*_raw.mp4
